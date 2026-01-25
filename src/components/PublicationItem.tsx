@@ -21,6 +21,11 @@ export default function PublicationItem({ pub }: { pub: Publication }) {
               </a>
             )}
           </div>
+          <div className="pl-4 border-l-2 border-blue-50 bg-slate-50/50 py-2 pr-4">
+          <p className="text-sm text-slate-600 leading-relaxed italic">
+            {pub.description || "No abstract available."}
+          </p>
+        </div>
         </div>
       </div>
     </div>

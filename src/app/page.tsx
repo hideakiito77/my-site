@@ -2,6 +2,7 @@
 import { publications } from "@/data/publications";
 import { presentations } from "@/data/presentations";
 import PublicationItem from "@/components/PublicationItem";
+import PresentationItem from "@/components/PresentationItem";
 import { useState } from "react";
 
 const content = {
@@ -170,7 +171,7 @@ export default function Home() {
         <h2 className="text-2xl font-bold border-b-2 border-slate-100 pb-2">Presentations</h2>
         <div className="grid gap-4">
           {presentations.map((pub) => (
-            <PublicationItem key={pub.id} pub={pub} />
+            <PresentationItem key={pub.id} pub={pub} />
           ))}
         </div>
       </section>
@@ -204,7 +205,8 @@ export default function Home() {
     <ul className="grid grid-cols-1 md:grid-cols-2 gap-y-3 gap-x-8 px-4">
       {(lang === "ja" 
             ? [
-                "大学4年間は運動会ヨット部に所属．J/24クラス(6人乗りの24feet艇)．",
+                "大学4年間は運動会ヨット部に所属．J/24クラス(6人乗りの24feet艇)．\
+                 World Championships 2024@Siattleに行ったりしました．",
                 "音楽鑑賞．好きなアーティストはあげればキリがないが，宇多田ヒカル，\
                  杏里，Starship，July London，乃木坂46，ZARD，...",
                 "このサイトはGemini上でvibe codingをして作成しました．生成AIすごい．"

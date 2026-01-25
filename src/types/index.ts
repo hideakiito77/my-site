@@ -7,4 +7,5 @@ export type Publication = {
   year: number;
   doi?: string;
   link?: string;
+  description?: string;
 };
