@@ -1,3 +1,5 @@
+export const dynamic = 'force-static'
+
 import { MetadataRoute } from 'next'
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -8,6 +10,5 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: 'monthly',
       priority: 1,
     },
-    // 他にページがあればここに追加
   ]
 }
