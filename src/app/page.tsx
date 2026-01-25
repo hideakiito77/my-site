@@ -1,8 +1,29 @@
+"use client";
 import { publications } from "@/data/publications";
 import { presentations } from "@/data/presentations";
 import PublicationItem from "@/components/PublicationItem";
+import { useState } from "react";
+
+const content = {
+  ja: {
+    title: "伊東 秀晃",
+    subTitle: "東京大学 大学院工学系研究科 社会基盤学専攻",
+    description: "AIと物理シミュレーションを融合した次世代の解析モデルを研究。地震工学と計算科学を軸に、より強靭な社会基盤の実現を目指しています。",
+    research: "研究領域",
+    publications: "研究業績"
+  },
+  en: {
+    title: "Hideaki Ito",
+    subTitle: "Graduate Student, The University of Tokyo",
+    description: "Developing next-generation simulation models through the integration of AI and physics-based engineering. Focused on Earthquake Engineering and Computational Science.",
+    research: "Research Interests",
+    publications: "Publications"
+  }
+};
 
 export default function Home() {
+  const [lang, setLang] = useState<"ja" | "en">("ja");
+  const t = content[lang]; // 現在選ばれている言語のデータを取得
   return (
     <div className="max-w-4xl mx-auto px-6 py-12 space-y-24">
       <script
@@ -23,6 +44,14 @@ export default function Home() {
           })
         }}
       />
+      <nav className="fixed top-8 right-8 z-50">
+        <button 
+          onClick={() => setLang(lang === "ja" ? "en" : "ja")}
+          className="text-[10px] tracking-[0.3em] uppercase opacity-40 hover:opacity-100 transition-opacity border-b border-slate-900 pb-1 font-sans"
+        >
+          {lang === "ja" ? "English" : "Japanese"}
+        </button>
+      </nav>
       {/* 1. 自己紹介セクション (Hero Section) */}
       <section 
         id="about" 
@@ -37,11 +66,10 @@ export default function Home() {
         </div>
         <div className="space-y-6 text-center md:text-left relative z-10">
           <div className="space-y-2"></div>
-          <h1 className="text-4xl font-extrabold tracking-tight">伊東 秀晃 / Hideaki ITO</h1>
-          <p className="text-xl text-blue-600 font-medium">東京大学 大学院工学系研究科 社会基盤学専攻 M2</p>
+          <h1 className="text-4xl font-extrabold tracking-tight">{t.title}</h1>
+          <p className="text-xl text-blue-600 font-medium">{t.subTitle}</p>
           <p className="text-slate-500 leading-relaxed font-light text-lg max-w-xl">
-            AIと物理シミュレーションの融合によるシミュレーションモデルの構築を研究開発しています．
-            地震工学と計算科学に興味があります．
+            {t.description}
           </p>
           <div className="flex flex-wrap gap-x-8 gap-y-2 pt-2">
             {[
@@ -63,20 +91,38 @@ export default function Home() {
 
       {/* 2. 経歴 (Experience/Timeline) */}
       <section id="experience" className="space-y-8">
-        <h2 className="text-2xl font-bold border-b-2 border-slate-100 pb-2">Experience</h2>
+        <h2 className="text-2xl font-bold border-b-2 border-slate-100 pb-2">{lang === "ja" ? "Education & Experience" : "Education & Experience"}</h2>
         <div className="space-y-6">
           <div className="relative pl-8 before:absolute before:left-0 before:top-2 before:bottom-0 before:w-0.5 before:bg-slate-200">
             <div className="mb-10 relative">
               <span className="absolute -left-[35px] top-1 w-3 h-3 bg-blue-500 rounded-full border-2 border-white" />
-              <time className="text-sm text-slate-500 font-mono">2024.04 - Present</time>
-              <h3 className="text-lg font-bold">東京大学 大学院工学系研究科 社会基盤学専攻</h3>
-              <p className="text-slate-600">修士課程 地震研(計算地球科学研究センター)</p>
+              <time className="text-sm text-slate-500 font-mono">
+                2024.04 - Present
+              </time>
+              <h3 className="text-lg font-bold">
+                {lang === "ja" 
+                  ? "東京大学 大学院工学系研究科 社会基盤学専攻" 
+                  : "The University of Tokyo, Graduate School of Engineering"}
+              </h3>
+              <p className="text-slate-600">
+                {lang === "ja" 
+                  ? "修士課程 地震研(計算地球科学研究センター)" 
+                  : "Master's Program, Dept. of Civil Engineering (ERI)"}
+              </p>
             </div>
             <div className="relative">
               <span className="absolute -left-[35px] top-1 w-3 h-3 bg-slate-300 rounded-full border-2 border-white" />
               <time className="text-sm text-slate-500 font-mono">2020.04 - 2024.03</time>
-              <h3 className="text-lg font-bold">東京大学 工学部 社会基盤学科</h3>
-              <p className="text-slate-600">学士</p>
+              <h3 className="text-lg font-bold">
+                {lang === "ja" 
+                  ? "東京大学 工学部 社会基盤学科" 
+                  : "The University of Tokyo, Faculty of Engineering"}
+              </h3>
+              <p className="text-slate-600">
+                {lang === "ja" 
+                  ? "学士" 
+                  : "Bachelor's degree"}
+              </p>
             </div>
           </div>
         </div>
