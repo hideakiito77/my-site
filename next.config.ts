@@ -5,7 +5,8 @@ const nextConfig: NextConfig = {
   images: {
     unoptimized: true, // GitHub PagesではNext.jsの画像最適化が使えないため必須
   },
-  basePath: '/my-site'
+  basePath: '/my-site',
+  assetPrefix: '/my-site'
   // リポジトリ名が「hideakiito77.github.io」であれば、basePathは不要です。
   // もし「my-site」のような別名リポジトリなら basePath: '/my-site' が必要になります。
 };
