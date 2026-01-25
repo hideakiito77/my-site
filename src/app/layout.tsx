@@ -11,7 +11,7 @@ export const metadata: Metadata = {
   title: "Hideaki ITO | Research Portfolio",
   description: "研究業績，経歴，現在の研究内容についてまとめた個人サイトです．",
   icons: {
-    icon: "/favicon.jpg"
+    icon: "favicon.jpg"
   },
   keywords: ["伊東秀晃", "Hideaki ITO", "東京大学", "社会基盤学", "地震工学", "Deep Learning", "シミュレーション"],
   openGraph: {
