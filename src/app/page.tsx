@@ -12,7 +12,7 @@ export default function Home() {
         <div className="w-48 h-48 bg-slate-200 rounded-full flex-shrink-0 overflow-hidden border-4 border-white shadow-lg relative z-10">
           {/* 画像がある場合は <img src="/profile.jpg" /> に差し替え */}
           {/*<div className="w-full h-full flex items-center justify-center text-slate-400">Photo</div>*/}
-          <img src="/profile.png" alt="Hideaki ITO" className="w-full h-full object-cover" />
+          <img src="profile.png" alt="Hideaki ITO" className="w-full h-full object-cover" />
         </div>
         <div className="space-y-4 text-center md:text-left">
           <h1 className="text-4xl font-extrabold tracking-tight">伊東 秀晃 / Hideaki ITO</h1>
