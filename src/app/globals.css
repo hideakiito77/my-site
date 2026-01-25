@@ -4,30 +4,40 @@
 @tailwind components;
 @tailwind utilities;
 
+@theme {
+  --color-academic-blue: #1a5276;
+  --color-academic-gold: #b7950b;
+  
+  /* フォントもここで定義しておくと便利です */
+  --font-serif: "Playfair Display", serif;
+}
+
+/* 2. 基本のスタイル */
 :root {
-  --foreground-rgb: 30, 41, 59; /* slate-800 */
-  --background-start-rgb: 255, 255, 255;
-  --background-end-rgb: 248, 250, 252; /* slate-50 */
+  --foreground: #1e293b; /* slate-800 */
+  --background: #fafafa;
 }
 
 body {
-  color: rgb(var(--foreground-rgb));
-  background: linear-gradient(
-      to bottom,
-      transparent,
-      rgb(var(--background-end-rgb))
-    )
-    rgb(var(--background-start-rgb));
+  color: var(--foreground);
+  background-color: var(--background);
   min-height: 100vh;
+  /* フォントの滑らかさを向上 */
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
-/* リンクのデフォルト色などを少し調整しておくと便利です */
+/* 3. ベース要素のカスタマイズ */
 @layer base {
   a {
-    @apply transition-opacity hover:opacity-70;
-    @theme {
-        --color-academic-blue: #1a5276;
-        --color-academic-gold: #b7950b;
+    transition: opacity 0.2s ease;
+    &:hover {
+      opacity: 0.7;
     }
   }
+}
+
+.bg-grid {
+  background-image: radial-gradient(circle, #e2e8f0 1.5px, transparent 1.5px);
+  background-size: 32px 32px;
 }

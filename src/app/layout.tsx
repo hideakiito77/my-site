@@ -7,6 +7,7 @@ const inter = Inter({ subsets: ["latin"] });
 
 // ブラウザのタブに表示されるタイトルや説明文の設定（SEO対策）
 export const metadata: Metadata = {
+  metadataBase: new URL('https://hideakiito77.github.io/my-site/'),
   title: "Hideaki ITO | Research Portfolio",
   description: "研究業績，経歴，現在の研究内容についてまとめた個人サイトです．",
   keywords: ["伊東秀晃", "Hideaki ITO", "東京大学", "社会基盤学", "地震工学", "Deep Learning", "シミュレーション"],
@@ -55,7 +56,7 @@ export default function RootLayout({
         </header>
 
         {/* ページごとのメインコンテンツ（page.tsx の中身が入る場所） */}
-        <main className="flex-grow">
+        <main className="flex-grow bg-grid bg-fixed">
           {children}
         </main>
 

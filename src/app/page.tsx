@@ -24,20 +24,40 @@ export default function Home() {
         }}
       />
       {/* 1. 自己紹介セクション (Hero Section) */}
-      <section id="about" className="relative p-8 rounded-3xl bg-gradient-to-br from-blue-50 to-indigo-50 border border-blue-100 flex flex-col md:flex-row items-center gap-10">
-        <div className="absolute top-4 right-4 text-blue-200/50 font-serif text-8xl select-none"></div>
-        <div className="w-48 h-48 bg-slate-200 rounded-full flex-shrink-0 overflow-hidden border-4 border-white shadow-lg relative z-10">
-          {/* 画像がある場合は <img src="/profile.jpg" /> に差し替え */}
-          {/*<div className="w-full h-full flex items-center justify-center text-slate-400">Photo</div>*/}
-          <img src="profile.png" alt="Hideaki ITO" className="w-full h-full object-cover" />
+      <section 
+        id="about" 
+        className="relative p-10 md:p-16 rounded-[2.5rem] bg-white/40 backdrop-blur-md border border-white/60 shadow-[0_8px_30px_rgb(0,0,0,0.04)] flex flex-col md:flex-row items-center gap-12 transition-all duration-500 hover:shadow-[0_20px_50px_rgba(0,0,0,0.08)]"
+      >
+        <div className="w-48 h-48 flex-shrink-0 overflow-hidden rounded-2xl bg-slate-50 relative z-10">
+          <img 
+            src="profile.png" 
+            alt="Hideaki ITO" 
+            className="w-full h-full object-cover" 
+          />
         </div>
-        <div className="space-y-4 text-center md:text-left">
+        <div className="space-y-6 text-center md:text-left relative z-10">
+          <div className="space-y-2"></div>
           <h1 className="text-4xl font-extrabold tracking-tight">伊東 秀晃 / Hideaki ITO</h1>
           <p className="text-xl text-blue-600 font-medium">東京大学 大学院工学系研究科 社会基盤学専攻 M2</p>
-          <p className="text-slate-600 leading-relaxed">
+          <p className="text-slate-500 leading-relaxed font-light text-lg max-w-xl">
             AIと物理シミュレーションの融合によるシミュレーションモデルの構築を研究開発しています．
             地震工学と計算科学に興味があります．
           </p>
+          <div className="flex flex-wrap gap-x-8 gap-y-2 pt-2">
+            {[
+              { name: "Google Scholar", url: "#" },
+              { name: "GitHub", url: "#" },
+              { name: "ORCID", url: "#" }
+            ].map((link) => (
+              <a 
+                key={link.name}
+                href={link.url} 
+                className="text-[11px] uppercase tracking-[0.2em] text-slate-400 hover:text-slate-900 transition-colors duration-300"
+              >
+                {link.name}
+              </a>
+            ))}
+          </div>
         </div>
       </section>
 
