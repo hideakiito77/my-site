@@ -5,7 +5,24 @@ import PublicationItem from "@/components/PublicationItem";
 export default function Home() {
   return (
     <div className="max-w-4xl mx-auto px-6 py-12 space-y-24">
-      
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "Person",
+            "name": "伊東 秀晃",
+            "alternateName": "Hideaki ITO",
+            "affiliation": {
+              "@type": "Organization",
+              "name": "東京大学 大学院工学系研究科"
+            },
+            "url": "https://hideakiito77.github.io/my-site/",
+            "jobTitle": "Graduate Student",
+            "description": "AIと物理シミュレーションの融合によるシミュレーションモデルの構築を研究開発"
+          })
+        }}
+      />
       {/* 1. 自己紹介セクション (Hero Section) */}
       <section id="about" className="relative p-8 rounded-3xl bg-gradient-to-br from-blue-50 to-indigo-50 border border-blue-100 flex flex-col md:flex-row items-center gap-10">
         <div className="absolute top-4 right-4 text-blue-200/50 font-serif text-8xl select-none"></div>

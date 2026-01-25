@@ -9,6 +9,25 @@ const inter = Inter({ subsets: ["latin"] });
 export const metadata: Metadata = {
   title: "Hideaki ITO | Research Portfolio",
   description: "研究業績，経歴，現在の研究内容についてまとめた個人サイトです．",
+  keywords: ["伊東秀晃", "Hideaki ITO", "東京大学", "社会基盤学", "地震工学", "Deep Learning", "シミュレーション"],
+  openGraph: {
+    title: "伊東 秀晃 | Hideaki ITO",
+    description: "AIと物理シミュレーションの融合による研究開発",
+    url: "https://hideakiito77.github.io/my-site/",
+    siteName: "Hideaki ITO Portfolio",
+    images: [
+      {
+        url: "/profile.png", // SNSでシェアされた時の画像
+        width: 800,
+        height: 600,
+      },
+    ],
+    locale: "ja_JP",
+    type: "website",
+  },
+  verification: {
+    google: "QzrK3NiLGek1yAiu5mZ4XPnrN9U9EdK4r4I-YP0gbh8"
+  }
 };
 
 export default function RootLayout({
