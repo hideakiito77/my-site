@@ -8,16 +8,12 @@ const content = {
   ja: {
     title: "伊東 秀晃",
     subTitle: "東京大学 大学院工学系研究科 社会基盤学専攻",
-    description: "AIと物理シミュレーションを融合した次世代の解析モデルを研究。地震工学と計算科学を軸に、より強靭な社会基盤の実現を目指しています。",
-    research: "研究領域",
-    publications: "研究業績"
+    description: "AIと物理シミュレーションを融合した次世代の解析手法を研究．地震工学と計算科学に興味を持っています．"
   },
   en: {
     title: "Hideaki Ito",
     subTitle: "Graduate Student, The University of Tokyo",
-    description: "Developing next-generation simulation models through the integration of AI and physics-based engineering. Focused on Earthquake Engineering and Computational Science.",
-    research: "Research Interests",
-    publications: "Publications"
+    description: "Developing next-generation simulation models through the integration of AI and physics-based engineering. Focused on Earthquake Engineering and Computational Science."
   }
 };
 
@@ -128,6 +124,37 @@ export default function Home() {
         </div>
       </section>
 
+      {/* 3. 興味・関心 (Interests) */}
+      <section id="interests" className="space-y-6">
+      <h2 className="text-2xl font-bold border-b-2 border-slate-100 pb-2">
+          {lang === "ja" ? "Interests" : "Interests"}
+        </h2>
+
+        <ul className="grid grid-cols-1 md:grid-cols-2 gap-y-3 gap-x-8 px-4">
+          {(lang === "ja" 
+            ? [
+                "地震工学 / 地震動",
+                "AIとシミュレーションの融合",
+                "高性能計算",
+                "弾性波動場解析",
+                "計算地球科学",
+              ]
+            : [
+                "Earthquake Engineering / Ground Motion",
+                "AI + SIMULATION Integration",
+                "High-Performance Computing",
+                "Elastic Wavefield Simulation",
+                "Computational Geoscience",
+              ]
+          ).map((item, index) => (
+            <li key={index} className="flex items-start gap-3 text-slate-600">
+              <span className="text-blue-500 mt-1.5 flex-shrink-0 w-1.5 h-1.5 rounded-full bg-blue-500" />
+              <span className="text-base">{item}</span>
+            </li>
+          ))}
+        </ul>
+      </section>
+
       {/* 3. 論文リスト (Publications) */}
       <section id="publications" className="space-y-8">
         <h2 className="text-2xl font-bold border-b-2 border-slate-100 pb-2">Publications</h2>
@@ -146,6 +173,52 @@ export default function Home() {
             <PublicationItem key={pub.id} pub={pub} />
           ))}
         </div>
+      </section>
+
+      {/* 4. 特技・趣味 (Skills) */}
+      <section id="skills" className="space-y-6">
+        <h2 className="text-2xl font-bold border-b-2 border-slate-100 pb-2">
+          {lang === "ja" ? "Skills" : "Skills"}
+        </h2>
+        <div className="flex flex-wrap gap-3 px-2">
+          {(lang === "ja" 
+            ? ["C++","FORTRAN","C","PyTorch"] 
+            : ["C++","FORTRAN","C","PyTorch"]
+          ).map((item, index) => (
+          <span 
+            key={index} 
+            className="px-4 py-1.5 bg-slate-50 border border-slate-200 rounded-full text-sm text-slate-600 shadow-sm"
+          >
+            {item}
+          </span>
+        ))}
+      </div>
+    </section>
+
+    {/* 3. 興味・関心 (Interests) */}
+    <section id="others" className="space-y-6">
+    <h2 className="text-2xl font-bold border-b-2 border-slate-100 pb-2">
+      {lang === "ja" ? "Others" : "Others"}
+    </h2>
+
+    <ul className="grid grid-cols-1 md:grid-cols-2 gap-y-3 gap-x-8 px-4">
+      {(lang === "ja" 
+            ? [
+                "大学4年間は運動会ヨット部に所属．J/24クラス(6人乗りの24feet艇)．",
+                "音楽鑑賞．好きなアーティストはあげればキリがないが，宇多田ヒカル，\
+                 杏里，Starship，July London，乃木坂46，ZARD，...",
+                "このサイトはGemini上でvibe codingをして作成しました．生成AIすごい．"
+              ]
+            : [
+                "under construction",
+              ]
+          ).map((item, index) => (
+            <li key={index} className="flex items-start gap-3 text-slate-600">
+              <span className="text-blue-500 mt-1.5 flex-shrink-0 w-1.5 h-1.5 rounded-full bg-blue-500" />
+              <span className="text-base">{item}</span>
+            </li>
+          ))}
+        </ul>
       </section>
 
     </div>
