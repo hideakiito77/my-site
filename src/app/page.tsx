@@ -21,6 +21,13 @@ const content = {
 export default function Home() {
   const [lang, setLang] = useState<"ja" | "en">("ja");
   const t = content[lang]; // 現在選ばれている言語のデータを取得
+  const [showAllPubs, setShowAllPubs] = useState(false);
+  const [showAllPres, setShowAllPres] = useState(false);
+  const INITIAL_COUNT = 3;
+  const sortedPublications = publications.sort((a, b) => b.year - a.year);
+  const sortedPresentations = presentations.sort((a, b) => b.year - a.year);
+  const visiblePublications = showAllPubs ? sortedPublications : sortedPublications.slice(0, INITIAL_COUNT);
+  const visiblePresentations = showAllPres ? sortedPresentations : sortedPresentations.slice(0, INITIAL_COUNT);
   return (
     <div className="max-w-4xl mx-auto px-6 py-12 space-y-24">
       <script
@@ -94,7 +101,7 @@ export default function Home() {
             <div className="mb-10 relative">
               <span className="absolute -left-[35px] top-1 w-3 h-3 bg-blue-500 rounded-full border-2 border-white" />
               <time className="text-sm text-slate-500 font-mono">
-                2024.04 - Present
+                2026.04 - Present
               </time>
               <h3 className="text-lg font-bold">
                 {lang === "ja" 
@@ -103,7 +110,23 @@ export default function Home() {
               </h3>
               <p className="text-slate-600">
                 {lang === "ja" 
-                  ? "修士課程 地震研(計算地球科学研究センター)" 
+                  ? "博士後期課程 地震研(計算地球科学研究センター)" 
+                  : "Ph.D. Program, Dept. of Civil Engineering (ERI)"}
+              </p>
+            </div>
+            <div className="relative">
+              <span className="absolute -left-[35px] top-1 w-3 h-3 bg-blue-500 rounded-full border-2 border-white" />
+              <time className="text-sm text-slate-500 font-mono">
+                2024.04 - 2026.03
+              </time>
+              <h3 className="text-lg font-bold">
+                {lang === "ja" 
+                  ? "東京大学 大学院工学系研究科 社会基盤学専攻" 
+                  : "The University of Tokyo, Graduate School of Engineering"}
+              </h3>
+              <p className="text-slate-600">
+                {lang === "ja" 
+                  ? "修士課程 地震研" 
                   : "Master's Program, Dept. of Civil Engineering (ERI)"}
               </p>
             </div>
@@ -160,10 +183,19 @@ export default function Home() {
       <section id="publications" className="space-y-8">
         <h2 className="text-2xl font-bold border-b-2 border-slate-100 pb-2">Publications</h2>
         <div className="grid gap-4">
-          {publications.map((pub) => (
+          {visiblePublications.map((pub) => (
             <PublicationItem key={pub.id} pub={pub} />
           ))}
         </div>
+        {/* もっと見るボタン */}
+        {sortedPublications.length > INITIAL_COUNT && (
+          <button 
+            onClick={() => setShowAllPubs(!showAllPubs)}
+            className="w-full py-3 text-sm text-slate-400 hover:text-blue-500 border border-dashed border-slate-200 rounded-xl hover:border-blue-200 transition-all bg-slate-50/30 hover:bg-blue-50/30"
+          >
+            {showAllPubs ? "Show Less" : `View All Publications (+${sortedPublications.length - INITIAL_COUNT})`}
+          </button>
+        )}
       </section>
 
       {/* 3. 論文リスト (Publications) */}
@@ -174,6 +206,15 @@ export default function Home() {
             <PresentationItem key={pub.id} pub={pub} />
           ))}
         </div>
+        {/* もっと見るボタン */}
+        {sortedPresentations.length > INITIAL_COUNT && (
+          <button 
+            onClick={() => setShowAllPres(!showAllPres)}
+            className="w-full py-3 text-sm text-slate-400 hover:text-blue-500 border border-dashed border-slate-200 rounded-xl hover:border-blue-200 transition-all bg-slate-50/30 hover:bg-blue-50/30"
+          >
+            {showAllPres ? "Show Less" : `View All Presentations (+${sortedPresentations.length - INITIAL_COUNT})`}
+          </button>
+        )}
       </section>
 
       {/* 4. 特技・趣味 (Skills) */}
