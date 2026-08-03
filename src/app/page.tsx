@@ -18,6 +18,14 @@ const content = {
   }
 };
 
+function SectionHeading({ children }: { children: React.ReactNode }) {
+  return (
+    <h2 className="text-sm font-semibold tracking-[0.15em] uppercase text-[var(--muted)] mb-8">
+      {children}
+    </h2>
+  );
+}
+
 export default function Home() {
   const [lang, setLang] = useState<"ja" | "en">("ja");
   const t = content[lang]; // 現在選ばれている言語のデータを取得
@@ -29,7 +37,7 @@ export default function Home() {
   const visiblePublications = showAllPubs ? sortedPublications : sortedPublications.slice(0, INITIAL_COUNT);
   const visiblePresentations = showAllPres ? sortedPresentations : sortedPresentations.slice(0, INITIAL_COUNT);
   return (
-    <div className="max-w-4xl mx-auto px-6 py-12 space-y-24">
+    <div className="max-w-3xl mx-auto px-6 py-16 space-y-24">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
@@ -48,43 +56,38 @@ export default function Home() {
           })
         }}
       />
-      <nav className="fixed top-8 right-8 z-50">
-        <button 
-          onClick={() => setLang(lang === "ja" ? "en" : "ja")}
-          className="text-[10px] tracking-[0.3em] uppercase opacity-40 hover:opacity-100 transition-opacity border-b border-slate-900 pb-1 font-sans"
-        >
-          {lang === "ja" ? "English" : "Japanese"}
-        </button>
-      </nav>
-      {/* 1. 自己紹介セクション (Hero Section) */}
-      <section 
-        id="about" 
-        className="relative p-10 md:p-16 rounded-[2.5rem] bg-white/40 backdrop-blur-md border border-white/60 shadow-[0_8px_30px_rgb(0,0,0,0.04)] flex flex-col md:flex-row items-center gap-12 transition-all duration-500 hover:shadow-[0_20px_50px_rgba(0,0,0,0.08)]"
+      <button
+        onClick={() => setLang(lang === "ja" ? "en" : "ja")}
+        className="fixed top-5 right-6 z-50 text-xs tracking-wide text-[var(--muted)] hover:text-[var(--foreground)]"
       >
-        <div className="w-48 h-48 flex-shrink-0 overflow-hidden rounded-2xl bg-slate-50 relative z-10">
-          <img 
-            src="profile.png" 
-            alt="Hideaki ITO" 
-            className="w-full h-full object-cover" 
+        {lang === "ja" ? "EN" : "JA"}
+      </button>
+
+      {/* 1. 自己紹介セクション (Hero Section) */}
+      <section id="about" className="flex flex-col md:flex-row items-center md:items-start gap-10">
+        <div className="w-32 h-32 flex-shrink-0 overflow-hidden rounded-full bg-[var(--surface)] border border-[var(--border-subtle)]">
+          <img
+            src="profile.png"
+            alt="Hideaki ITO"
+            className="w-full h-full object-cover"
           />
         </div>
-        <div className="space-y-6 text-center md:text-left relative z-10">
-          <div className="space-y-2"></div>
-          <h1 className="text-4xl font-extrabold tracking-tight">{t.title}</h1>
-          <p className="text-xl text-blue-600 font-medium">{t.subTitle}</p>
-          <p className="text-slate-500 leading-relaxed font-light text-lg max-w-xl">
+        <div className="space-y-4 text-center md:text-left">
+          <h1 className="text-3xl font-bold tracking-tight">{t.title}</h1>
+          <p className="text-[var(--color-accent)] font-medium">{t.subTitle}</p>
+          <p className="text-[var(--muted)] leading-relaxed max-w-xl">
             {t.description}
           </p>
-          <div className="flex flex-wrap gap-x-8 gap-y-2 pt-2">
+          <div className="flex flex-wrap justify-center md:justify-start gap-x-6 gap-y-2 pt-1">
             {[
               { name: "Google Scholar", url: "#" },
               { name: "GitHub", url: "#" },
               { name: "ORCID", url: "#" }
             ].map((link) => (
-              <a 
+              <a
                 key={link.name}
-                href={link.url} 
-                className="text-[11px] uppercase tracking-[0.2em] text-slate-400 hover:text-slate-900 transition-colors duration-300"
+                href={link.url}
+                className="text-xs uppercase tracking-wider text-[var(--muted)] hover:text-[var(--foreground)]"
               >
                 {link.name}
               </a>
@@ -94,68 +97,42 @@ export default function Home() {
       </section>
 
       {/* 2. 経歴 (Experience/Timeline) */}
-      <section id="experience" className="space-y-8">
-        <h2 className="text-2xl font-bold border-b-2 border-slate-100 pb-2">{lang === "ja" ? "Education & Experience" : "Education & Experience"}</h2>
-        <div className="space-y-6">
-          <div className="relative pl-8 before:absolute before:left-0 before:top-2 before:bottom-0 before:w-0.5 before:bg-slate-200">
-            <div className="mb-10 relative">
-              <span className="absolute -left-[35px] top-1 w-3 h-3 bg-blue-500 rounded-full border-2 border-white" />
-              <time className="text-sm text-slate-500 font-mono">
-                2026.04 - Present
-              </time>
-              <h3 className="text-lg font-bold">
-                {lang === "ja" 
-                  ? "東京大学 大学院工学系研究科 社会基盤学専攻" 
-                  : "The University of Tokyo, Graduate School of Engineering"}
-              </h3>
-              <p className="text-slate-600">
-                {lang === "ja" 
-                  ? "博士後期課程 地震研(計算地球科学研究センター)" 
-                  : "Ph.D. Program, Dept. of Civil Engineering (ERI)"}
-              </p>
+      <section id="experience">
+        <SectionHeading>Education & Experience</SectionHeading>
+        <div className="space-y-8">
+          {[
+            {
+              date: "2026.04 - Present",
+              ja: ["東京大学 大学院工学系研究科 社会基盤学専攻", "博士後期課程 地震研(計算地球科学研究センター)"],
+              en: ["The University of Tokyo, Graduate School of Engineering", "Ph.D. Program, Dept. of Civil Engineering (ERI)"]
+            },
+            {
+              date: "2024.04 - 2026.03",
+              ja: ["東京大学 大学院工学系研究科 社会基盤学専攻", "修士課程 地震研"],
+              en: ["The University of Tokyo, Graduate School of Engineering", "Master's Program, Dept. of Civil Engineering (ERI)"]
+            },
+            {
+              date: "2020.04 - 2024.03",
+              ja: ["東京大学 工学部 社会基盤学科", "学士"],
+              en: ["The University of Tokyo, Faculty of Engineering", "Bachelor's degree"]
+            }
+          ].map((item, index) => (
+            <div key={index} className="grid grid-cols-[8rem_1fr] gap-6">
+              <time className="text-sm text-[var(--muted)] pt-0.5">{item.date}</time>
+              <div>
+                <h3 className="font-semibold">{lang === "ja" ? item.ja[0] : item.en[0]}</h3>
+                <p className="text-[var(--muted)] text-sm mt-0.5">{lang === "ja" ? item.ja[1] : item.en[1]}</p>
+              </div>
             </div>
-            <div className="relative">
-              <span className="absolute -left-[35px] top-1 w-3 h-3 bg-blue-500 rounded-full border-2 border-white" />
-              <time className="text-sm text-slate-500 font-mono">
-                2024.04 - 2026.03
-              </time>
-              <h3 className="text-lg font-bold">
-                {lang === "ja" 
-                  ? "東京大学 大学院工学系研究科 社会基盤学専攻" 
-                  : "The University of Tokyo, Graduate School of Engineering"}
-              </h3>
-              <p className="text-slate-600">
-                {lang === "ja" 
-                  ? "修士課程 地震研" 
-                  : "Master's Program, Dept. of Civil Engineering (ERI)"}
-              </p>
-            </div>
-            <div className="relative">
-              <span className="absolute -left-[35px] top-1 w-3 h-3 bg-slate-300 rounded-full border-2 border-white" />
-              <time className="text-sm text-slate-500 font-mono">2020.04 - 2024.03</time>
-              <h3 className="text-lg font-bold">
-                {lang === "ja" 
-                  ? "東京大学 工学部 社会基盤学科" 
-                  : "The University of Tokyo, Faculty of Engineering"}
-              </h3>
-              <p className="text-slate-600">
-                {lang === "ja" 
-                  ? "学士" 
-                  : "Bachelor's degree"}
-              </p>
-            </div>
-          </div>
+          ))}
         </div>
       </section>
 
       {/* 3. 興味・関心 (Interests) */}
-      <section id="interests" className="space-y-6">
-      <h2 className="text-2xl font-bold border-b-2 border-slate-100 pb-2">
-          {lang === "ja" ? "Interests" : "Interests"}
-        </h2>
-
-        <ul className="grid grid-cols-1 md:grid-cols-2 gap-y-3 gap-x-8 px-4">
-          {(lang === "ja" 
+      <section id="interests">
+        <SectionHeading>Interests</SectionHeading>
+        <ul className="grid grid-cols-1 md:grid-cols-2 gap-y-3 gap-x-8">
+          {(lang === "ja"
             ? [
                 "地震工学 / 地震動",
                 "AIとシミュレーションの融合",
@@ -171,99 +148,84 @@ export default function Home() {
                 "Computational Geoscience",
               ]
           ).map((item, index) => (
-            <li key={index} className="flex items-start gap-3 text-slate-600">
-              <span className="text-blue-500 mt-1.5 flex-shrink-0 w-1.5 h-1.5 rounded-full bg-blue-500" />
-              <span className="text-base">{item}</span>
+            <li key={index} className="flex items-start gap-3">
+              <span className="mt-2 flex-shrink-0 w-1 h-1 rounded-full bg-[var(--color-accent)]" />
+              <span>{item}</span>
             </li>
           ))}
         </ul>
       </section>
 
-      {/* 3. 論文リスト (Publications) */}
-      <section id="publications" className="space-y-8">
-        <h2 className="text-2xl font-bold border-b-2 border-slate-100 pb-2">Publications</h2>
-        <div className="grid gap-4">
+      {/* 4. 論文リスト (Publications) */}
+      <section id="publications">
+        <SectionHeading>Publications</SectionHeading>
+        <div>
           {visiblePublications.map((pub) => (
             <PublicationItem key={pub.id} pub={pub} />
           ))}
         </div>
-        {/* もっと見るボタン */}
         {sortedPublications.length > INITIAL_COUNT && (
-          <button 
+          <button
             onClick={() => setShowAllPubs(!showAllPubs)}
-            className="w-full py-3 text-sm text-slate-400 hover:text-blue-500 border border-dashed border-slate-200 rounded-xl hover:border-blue-200 transition-all bg-slate-50/30 hover:bg-blue-50/30"
+            className="mt-6 text-sm text-[var(--muted)] hover:text-[var(--color-accent)]"
           >
-            {showAllPubs ? "Show Less" : `View All Publications (+${sortedPublications.length - INITIAL_COUNT})`}
+            {showAllPubs ? "Show less" : `Show all publications (${sortedPublications.length - INITIAL_COUNT} more)`}
           </button>
         )}
       </section>
 
-      {/* 3. 論文リスト (Publications) */}
-      <section id="presentations" className="space-y-8">
-        <h2 className="text-2xl font-bold border-b-2 border-slate-100 pb-2">Presentations</h2>
-        <div className="grid gap-4">
-          {presentations.map((pub) => (
+      {/* 5. 発表リスト (Presentations) */}
+      <section id="presentations">
+        <SectionHeading>Presentations</SectionHeading>
+        <div>
+          {visiblePresentations.map((pub) => (
             <PresentationItem key={pub.id} pub={pub} />
           ))}
         </div>
-        {/* もっと見るボタン */}
         {sortedPresentations.length > INITIAL_COUNT && (
-          <button 
+          <button
             onClick={() => setShowAllPres(!showAllPres)}
-            className="w-full py-3 text-sm text-slate-400 hover:text-blue-500 border border-dashed border-slate-200 rounded-xl hover:border-blue-200 transition-all bg-slate-50/30 hover:bg-blue-50/30"
+            className="mt-6 text-sm text-[var(--muted)] hover:text-[var(--color-accent)]"
           >
-            {showAllPres ? "Show Less" : `View All Presentations (+${sortedPresentations.length - INITIAL_COUNT})`}
+            {showAllPres ? "Show less" : `Show all presentations (${sortedPresentations.length - INITIAL_COUNT} more)`}
           </button>
         )}
       </section>
 
-      {/* 4. 特技・趣味 (Skills) */}
-      <section id="skills" className="space-y-6">
-        <h2 className="text-2xl font-bold border-b-2 border-slate-100 pb-2">
-          {lang === "ja" ? "Skills" : "Skills"}
-        </h2>
-        <div className="flex flex-wrap gap-3 px-2">
-          {(lang === "ja" 
-            ? ["C++","FORTRAN","C","PyTorch"] 
-            : ["C++","FORTRAN","C","PyTorch"]
-          ).map((item, index) => (
-          <span 
-            key={index} 
-            className="px-4 py-1.5 bg-slate-50 border border-slate-200 rounded-full text-sm text-slate-600 shadow-sm"
-          >
-            {item}
-          </span>
-        ))}
-      </div>
-    </section>
+      {/* 6. 特技・趣味 (Skills) */}
+      <section id="skills">
+        <SectionHeading>Skills</SectionHeading>
+        <div className="flex flex-wrap gap-2">
+          {["C++", "FORTRAN", "C", "PyTorch"].map((item, index) => (
+            <span
+              key={index}
+              className="px-3 py-1 border border-[var(--border-subtle)] rounded-full text-sm text-[var(--muted)]"
+            >
+              {item}
+            </span>
+          ))}
+        </div>
+      </section>
 
-    {/* 3. 興味・関心 (Interests) */}
-    <section id="others" className="space-y-6">
-    <h2 className="text-2xl font-bold border-b-2 border-slate-100 pb-2">
-      {lang === "ja" ? "Others" : "Others"}
-    </h2>
-
-    <ul className="grid grid-cols-1 md:grid-cols-2 gap-y-3 gap-x-8 px-4">
-      {(lang === "ja" 
+      {/* 7. その他 (Others) */}
+      <section id="others">
+        <SectionHeading>Others</SectionHeading>
+        <ul className="grid grid-cols-1 gap-y-3">
+          {(lang === "ja"
             ? [
-                "大学4年間は運動会ヨット部に所属．J/24クラス(6人乗りの24feet艇)．\
-                 World Championships 2024@Siattleに行ったりしました．",
-                "音楽鑑賞．好きなアーティストはあげればキリがないが，宇多田ヒカル，\
-                 杏里，Starship，July London，乃木坂46，ZARD，...",
+                "大学4年間は運動会ヨット部に所属．J/24クラス(6人乗りの24feet艇)．World Championships 2024@Siattleに行ったりしました．",
+                "音楽鑑賞．好きなアーティストはあげればキリがないが，宇多田ヒカル，杏里，Starship，July London，乃木坂46，ZARD，...",
                 "このサイトはGemini上でvibe codingをして作成しました．生成AIすごい．"
               ]
-            : [
-                "under construction",
-              ]
+            : ["under construction"]
           ).map((item, index) => (
-            <li key={index} className="flex items-start gap-3 text-slate-600">
-              <span className="text-blue-500 mt-1.5 flex-shrink-0 w-1.5 h-1.5 rounded-full bg-blue-500" />
-              <span className="text-base">{item}</span>
+            <li key={index} className="flex items-start gap-3">
+              <span className="mt-2 flex-shrink-0 w-1 h-1 rounded-full bg-[var(--color-accent)]" />
+              <span className="text-[var(--muted)]">{item}</span>
             </li>
           ))}
         </ul>
       </section>
-
     </div>
   );
 }

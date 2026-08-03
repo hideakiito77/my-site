@@ -41,33 +41,33 @@ export default function RootLayout({
 }) {
   return (
     <html lang="ja" className="scroll-smooth">
-      <body className={`${inter.className} bg-white dark:bg-slate-950 text-slate-900 dark:text-slate-100 antialiased min-h-screen flex flex-col`}>
-        
+      <body className={`${inter.className} antialiased min-h-screen flex flex-col bg-[var(--background)] text-[var(--foreground)]`}>
+
         {/* ナビゲーションバー（全ページ共通） */}
-        <header className="sticky top-0 z-50 bg-white/70 backdrop-blur-md border-b border-slate-200/50">
-          <nav className="max-w-4xl mx-auto px-6 py-4 flex justify-between items-center">
-            <div className="text-xl font-bold tracking-tighter text-blue-600">
-              H. Ito
+        <header className="sticky top-0 z-50 backdrop-blur-md bg-[var(--background)]/80 border-b border-[var(--border-subtle)]">
+          <nav className="max-w-3xl mx-auto px-6 h-16 flex justify-between items-center">
+            <div className="text-sm font-semibold tracking-tight">
+              Hideaki Ito
             </div>
-            <div className="hidden md:flex space-x-8 text-sm font-medium text-slate-600">
-              <a href="#about" className="hover:text-blue-600 transition-colors">About</a>
-              <a href="#experience" className="hover:text-blue-600 transition-colors">Experience</a>
-              <a href="#publications" className="hover:text-blue-600 transition-colors">Publications</a>
-              <a href="#contact" className="hover:text-blue-600 transition-colors">Contact</a>
+            <div className="hidden md:flex gap-8 text-sm text-[var(--muted)]">
+              <a href="#about" className="hover:text-[var(--foreground)]">About</a>
+              <a href="#experience" className="hover:text-[var(--foreground)]">Experience</a>
+              <a href="#publications" className="hover:text-[var(--foreground)]">Publications</a>
+              <a href="#presentations" className="hover:text-[var(--foreground)]">Presentations</a>
             </div>
           </nav>
         </header>
 
         {/* ページごとのメインコンテンツ（page.tsx の中身が入る場所） */}
-        <main className="flex-grow bg-grid bg-fixed">
+        <main className="flex-grow">
           {children}
         </main>
 
         {/* フッター（全ページ共通） */}
-        <footer className="border-t border-slate-200 bg-slate-50">
-          <div className="max-w-4xl mx-auto py-12 px-6 text-center">
-            <p className="text-sm text-slate-500">
-              © {new Date().getFullYear()} Hideaki ITO. Built with Next.js & Tailwind CSS.
+        <footer className="border-t border-[var(--border-subtle)]">
+          <div className="max-w-3xl mx-auto py-10 px-6 text-center">
+            <p className="text-xs text-[var(--muted)]">
+              © {new Date().getFullYear()} Hideaki ITO
             </p>
           </div>
         </footer>
