@@ -9,6 +9,9 @@ export default function PresentationItem({ pub }: { pub: Publication }) {
       </div>
       <p className="mt-1.5 text-sm text-[var(--muted)]">{pub.authors}</p>
       <p className="mt-2 text-sm text-[var(--muted)] italic">{pub.journal}</p>
+      {pub.description && (
+        <p className="mt-2 text-sm text-[var(--muted)]">{pub.description}</p>
+      )}
     </div>
   );
 }

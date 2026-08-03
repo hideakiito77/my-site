@@ -54,6 +54,7 @@ export default function RootLayout({
               <a href="#experience" className="hover:text-[var(--foreground)]">Experience</a>
               <a href="#publications" className="hover:text-[var(--foreground)]">Publications</a>
               <a href="#presentations" className="hover:text-[var(--foreground)]">Presentations</a>
+              <a href="#awards" className="hover:text-[var(--foreground)]">Awards</a>
             </div>
           </nav>
         </header>

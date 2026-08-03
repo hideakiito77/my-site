@@ -82,11 +82,13 @@ export default function Home() {
             {[
               { name: "Google Scholar", url: "#" },
               { name: "GitHub", url: "#" },
-              { name: "ORCID", url: "#" }
+              { name: "ORCID", url: "https://orcid.org/0009-0004-8611-1234" }
             ].map((link) => (
               <a
                 key={link.name}
                 href={link.url}
+                target={link.url.startsWith("http") ? "_blank" : undefined}
+                rel={link.url.startsWith("http") ? "noopener noreferrer" : undefined}
                 className="text-xs uppercase tracking-wider text-[var(--muted)] hover:text-[var(--foreground)]"
               >
                 {link.name}
@@ -192,7 +194,29 @@ export default function Home() {
         )}
       </section>
 
-      {/* 6. 特技・趣味 (Skills) */}
+      {/* 6. 受賞 (Awards) */}
+      <section id="awards">
+        <SectionHeading>Awards</SectionHeading>
+        <div>
+          {[
+            {
+              date: "2026",
+              ja: ["古市賞", "修士論文「高詳細デジタルツイン構築のための高性能波動場数値解析と深層学習サロゲートモデルの構築」に対し、東京大学大学院工学系研究科社会基盤学専攻より受賞。"],
+              en: ["Furuichi Award", "Awarded by the Department of Civil Engineering, The University of Tokyo, for the master's thesis \"Development of High-Performance Wavefield Numerical Analysis and Deep Learning Surrogate Models for High-Fidelity Digital Twin Construction.\""]
+            }
+          ].map((item, index) => (
+            <div key={index} className="py-6 border-b border-[var(--border-subtle)] last:border-0">
+              <div className="flex items-baseline justify-between gap-4">
+                <h3 className="font-medium leading-snug">{lang === "ja" ? item.ja[0] : item.en[0]}</h3>
+                <span className="shrink-0 text-sm text-[var(--muted)] tabular-nums">{item.date}</span>
+              </div>
+              <p className="mt-1.5 text-sm text-[var(--muted)]">{lang === "ja" ? item.ja[1] : item.en[1]}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* 7. 特技・趣味 (Skills) */}
       <section id="skills">
         <SectionHeading>Skills</SectionHeading>
         <div className="flex flex-wrap gap-2">
@@ -207,7 +231,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* 7. その他 (Others) */}
+      {/* 8. その他 (Others) */}
       <section id="others">
         <SectionHeading>Others</SectionHeading>
         <ul className="grid grid-cols-1 gap-y-3">
