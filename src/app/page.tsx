@@ -237,9 +237,9 @@ export default function Home() {
         <ul className="grid grid-cols-1 gap-y-3">
           {(lang === "ja"
             ? [
-                "大学4年間は運動会ヨット部に所属．J/24クラス(6人乗りの24feet艇)．World Championships 2024@Siattleに行ったりしました．",
-                "音楽鑑賞．好きなアーティストはあげればキリがないが，宇多田ヒカル，杏里，Starship，July London，乃木坂46，ZARD，...",
-                "このサイトはGemini上でvibe codingをして作成しました．生成AIすごい．"
+                // "大学4年間は運動会ヨット部に所属．J/24クラス(6人乗りの24feet艇)．World Championships 2024@Siattleに行ったりしました．",
+                // "音楽鑑賞．好きなアーティストはあげればキリがないが，宇多田ヒカル，杏里，Starship，July London，乃木坂46，ZARD，...",
+                // "このサイトはGemini上でvibe codingをして作成しました．生成AIすごい．"
               ]
             : ["under construction"]
           ).map((item, index) => (
