@@ -1,9 +1,10 @@
 // src/app/layout.tsx
 import "./globals.css";
 import type { Metadata } from "next";
-import { Inter } from "next/font/google"; // モダンなフォントの読み込み
+import { Inter, Source_Serif_4 } from "next/font/google";
 
-const inter = Inter({ subsets: ["latin"] });
+const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
+const sourceSerif = Source_Serif_4({ subsets: ["latin"], variable: "--font-source-serif" });
 
 // ブラウザのタブに表示されるタイトルや説明文の設定（SEO対策）
 export const metadata: Metadata = {
@@ -40,39 +41,9 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="ja" className="scroll-smooth">
-      <body className={`${inter.className} antialiased min-h-screen flex flex-col bg-[var(--background)] text-[var(--foreground)]`}>
-
-        {/* ナビゲーションバー（全ページ共通） */}
-        <header className="sticky top-0 z-50 backdrop-blur-md bg-[var(--background)]/80 border-b border-[var(--border-subtle)]">
-          <nav className="max-w-3xl mx-auto px-6 h-16 flex justify-between items-center">
-            <div className="text-sm font-semibold tracking-tight">
-              Hideaki Ito
-            </div>
-            <div className="hidden md:flex gap-8 text-sm text-[var(--muted)]">
-              <a href="#about" className="hover:text-[var(--foreground)]">About</a>
-              <a href="#experience" className="hover:text-[var(--foreground)]">Experience</a>
-              <a href="#publications" className="hover:text-[var(--foreground)]">Publications</a>
-              <a href="#presentations" className="hover:text-[var(--foreground)]">Presentations</a>
-              <a href="#awards" className="hover:text-[var(--foreground)]">Awards</a>
-            </div>
-          </nav>
-        </header>
-
-        {/* ページごとのメインコンテンツ（page.tsx の中身が入る場所） */}
-        <main className="flex-grow">
-          {children}
-        </main>
-
-        {/* フッター（全ページ共通） */}
-        <footer className="border-t border-[var(--border-subtle)]">
-          <div className="max-w-3xl mx-auto py-10 px-6 text-center">
-            <p className="text-xs text-[var(--muted)]">
-              © {new Date().getFullYear()} Hideaki ITO
-            </p>
-          </div>
-        </footer>
-
+    <html lang="ja" className={`scroll-smooth ${inter.variable} ${sourceSerif.variable}`}>
+      <body className="font-serif antialiased min-h-screen bg-[var(--background)] text-[var(--foreground)]">
+        {children}
       </body>
     </html>
   );
