@@ -12,7 +12,11 @@ export const metadata: Metadata = {
   title: "Hideaki ITO | Research Portfolio",
   description: "研究業績，経歴，現在の研究内容についてまとめた個人サイトです．",
   icons: {
-    icon: "favicon.jpg"
+    icon: [
+      { url: "favicon.svg", type: "image/svg+xml" },
+      { url: "favicon-32.png", sizes: "32x32", type: "image/png" },
+    ],
+    apple: "apple-touch-icon.png",
   },
   keywords: ["伊東秀晃", "Hideaki ITO", "東京大学", "社会基盤学", "地震工学", "Deep Learning", "シミュレーション"],
   openGraph: {
@@ -22,13 +26,21 @@ export const metadata: Metadata = {
     siteName: "Hideaki ITO Portfolio",
     images: [
       {
-        url: "/profile.png", // SNSでシェアされた時の画像
-        width: 800,
-        height: 600,
+        // basePath-relative: must NOT start with "/", or metadataBase
+        // resolution drops the "/my-site" prefix and 404s.
+        url: "profile.png",
+        width: 1536,
+        height: 1024,
       },
     ],
     locale: "ja_JP",
     type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "伊東 秀晃 | Hideaki ITO",
+    description: "AIと物理シミュレーションの融合による研究開発",
+    images: ["profile.png"],
   },
   verification: {
     google: "QzrK3NiLGek1yAiu5mZ4XPnrN9U9EdK4r4I-YP0gbh8"

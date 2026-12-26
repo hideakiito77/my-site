@@ -61,15 +61,16 @@ export default function Home() {
           __html: JSON.stringify({
             "@context": "https://schema.org",
             "@type": "Person",
-            "name": "伊東 秀晃",
-            "alternateName": "Hideaki ITO",
+            "name": content.ja.title,
+            "alternateName": content.en.title,
             "affiliation": {
               "@type": "Organization",
-              "name": "東京大学 大学院工学系研究科"
+              "name": content.ja.subTitle
             },
             "url": "https://hideakiito77.github.io/my-site/",
-            "jobTitle": "Graduate Student",
-            "description": "AIと物理シミュレーションの融合によるシミュレーションモデルの構築を研究開発"
+            "jobTitle": "Ph.D. Student",
+            "description": content.ja.description,
+            "sameAs": EXTERNAL_LINKS.filter((l) => l.url.startsWith("http")).map((l) => l.url)
           })
         }}
       />
